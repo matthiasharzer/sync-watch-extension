@@ -1,4 +1,4 @@
-import type { PlayerAction } from '../../types';
+import type { PlayerAction } from '../../types.ts';
 
 interface VideoPlayerSyncStrategy {
 	ignoredSeekActions(): PlayerAction[];

@@ -1,6 +1,6 @@
-import { log } from './log';
-import { Message } from './messages';
-import type { AnyMessage } from './types';
+import { log } from './log.ts';
+import { Message } from './messages.ts';
+import type { AnyMessage } from './types.ts';
 
 const $ = document.querySelector.bind(document);
 

@@ -1,47 +1,37 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!node_modules", "!public/dist"]
+		"includes": ["**", "!public/dist"]
 	},
 	"formatter": {
 		"enabled": true,
-		"formatWithErrors": false,
 		"indentStyle": "tab",
-		"indentWidth": 2,
-		"lineEnding": "lf",
 		"lineWidth": 100
-	},
-	"javascript": {
-		"formatter": {
-			"arrowParentheses": "asNeeded",
-			"bracketSameLine": true,
-			"bracketSpacing": true,
-			"jsxQuoteStyle": "single",
-			"quoteProperties": "asNeeded",
-			"quoteStyle": "single",
-			"semicolons": "always",
-			"trailingCommas": "all"
-		},
-		"globals": ["setup", "suite", "suiteSetup", "teardown", "test"]
-	},
-	"json": {
-		"formatter": {
-			"enabled": true,
-			"indentStyle": "tab",
-			"indentWidth": 2,
-			"lineEnding": "lf",
-			"lineWidth": 100
-		}
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnusedVariables": "error",
+				"useImportExtensions": "error"
+			},
 			"a11y": "off",
+			"style": {
+				"useImportType": "error",
+				"useConst": "error"
+			},
 			"suspicious": {
+				"noExplicitAny": "warn",
 				"noConsole": {
-					"level": "error",
+					"level": "warn",
 					"options": {
 						"allow": ["warn", "error"]
 					}
@@ -49,6 +39,23 @@
 			}
 		}
 	},
+	"javascript": {
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		},
+		"formatter": {
+			"arrowParentheses": "asNeeded",
+			"quoteStyle": "single"
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.test.{js,ts}", "**/*.spec.{js,ts}"],
+			"javascript": {
+				"globals": ["setup", "suite", "suiteSetup", "teardown", "test"]
+			}
+		}
+	],
 	"assist": {
 		"actions": {
 			"source": {

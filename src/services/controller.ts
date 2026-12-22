@@ -1,7 +1,7 @@
-import { log } from '../log';
-import type { ConnectionState, RoomFeed, SyncMessage } from './api';
-import { Observable, type ReadOnlyObservable } from './reactive';
-import type { VideoPlayerSyncStrategy } from './strategies/strategy';
+import { log } from '../log.ts';
+import type { ConnectionState, RoomFeed, SyncMessage } from './api.ts';
+import { Observable, type ReadOnlyObservable } from './reactive.ts';
+import type { VideoPlayerSyncStrategy } from './strategies/strategy.ts';
 
 type ControllerState = 'idle' | 'connected';
 

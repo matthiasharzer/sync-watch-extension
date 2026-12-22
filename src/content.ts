@@ -1,11 +1,11 @@
-import { log } from './log';
-import { Message } from './messages';
-import { createRoom, RoomFeed } from './services/api';
-import { Controller } from './services/controller';
-import { BitmovinVideoPlayerSyncStrategy } from './services/strategies/bitmovin';
-import { DefaultVideoPlayerSyncStrategy } from './services/strategies/default';
-import type { VideoPlayerSyncStrategy } from './services/strategies/strategy';
-import type { AnyMessage } from './types';
+import { log } from './log.ts';
+import { Message } from './messages.ts';
+import { createRoom, RoomFeed } from './services/api.ts';
+import { Controller } from './services/controller.ts';
+import { BitmovinVideoPlayerSyncStrategy } from './services/strategies/bitmovin.ts';
+import { DefaultVideoPlayerSyncStrategy } from './services/strategies/default.ts';
+import type { VideoPlayerSyncStrategy } from './services/strategies/strategy.ts';
+import type { AnyMessage } from './types.ts';
 
 const $ = document.querySelector.bind(document);
 let videoElement = $('video') as HTMLVideoElement | null;

@@ -1,5 +1,11 @@
-import { log } from '../log';
-import { Feed, Observable, type ReadOnlyFeed, type Subscriber, type Unsubscribe } from './reactive';
+import { log } from '../log.ts';
+import {
+	Feed,
+	Observable,
+	type ReadOnlyFeed,
+	type Subscriber,
+	type Unsubscribe,
+} from './reactive.ts';
 
 const API_ENDPOINT = 'sync-watch.taptwice.dev/api/v1';
 const WS_ENDPOINT = `wss://${API_ENDPOINT}`;
@@ -26,6 +32,13 @@ type PlayStateMessage = Message<'play_state', { state: 'playing' | 'paused'; pro
 type RequestSyncMessage = Message<'request_sync', null>;
 
 type SyncMessage = PlayStateMessage | RequestSyncMessage;
+interface MessageLogItem {
+	message: SyncMessage;
+	receivedAt: number;
+	direction: 'incoming' | 'outgoing';
+}
+
+const logItemLimit = 10_000;
 
 const createRoom = async (): Promise<string> => {
 	try {
@@ -69,8 +82,8 @@ class RoomFeed implements ReadOnlyFeed<SyncMessage | null> {
 	private _feed = new Feed<SyncMessage | null>(null);
 	private ws: WebSocket;
 	private sentMessageIds: Set<string> = new Set();
-	private latestTimestamp: number = 0;
 	private _connectionState = new Observable<ConnectionState>('connecting');
+	private messageLog: MessageLogItem[] = [];
 
 	get connectionState(): ReadOnlyFeed<ConnectionState> {
 		return this._connectionState;
@@ -102,7 +115,8 @@ class RoomFeed implements ReadOnlyFeed<SyncMessage | null> {
 	}
 
 	private generateId(): string {
-		return Math.random().toString(36).substr(2, 9);
+		const randomString = Math.random().toString(36).substring(2, 10);
+		return `${Date.now()}-${randomString}`;
 	}
 
 	private sendMessage(message: Omit<SyncMessage, 'id' | 'timestamp'>) {
@@ -112,7 +126,14 @@ class RoomFeed implements ReadOnlyFeed<SyncMessage | null> {
 		}
 		const messageId = this.generateId();
 		this.sentMessageIds.add(messageId);
-		this.ws.send(JSON.stringify({ ...message, id: messageId, timestamp: Date.now() }));
+
+		const fullMessage = {
+			...message,
+			id: messageId,
+			timestamp: Date.now(),
+		} as SyncMessage;
+		this.logMessage(fullMessage, 'outgoing');
+		this.ws.send(JSON.stringify(fullMessage));
 	}
 
 	private parseMessage(data: string): SyncMessage | null {
@@ -133,23 +154,25 @@ class RoomFeed implements ReadOnlyFeed<SyncMessage | null> {
 	private onMessage(event: MessageEvent) {
 		const data = this.parseMessage(event.data);
 		if (!data) return;
-		if (!validateMessage(data)) {
-			log.warn('Received invalid message:', data);
-			return;
-		}
 
 		if (this.sentMessageIds.has(data.id)) {
 			this.sentMessageIds.delete(data.id);
 			return; // Ignore messages that we sent
 		}
 
-		if (data.timestamp < this.latestTimestamp) {
-			log.warn('Received out-of-order message:', data);
-			return;
-		}
-		this.latestTimestamp = data.timestamp;
-
 		this._feed.publish(data);
+		this.logMessage(data, 'incoming');
+	}
+
+	private logMessage(message: SyncMessage, direction: 'incoming' | 'outgoing') {
+		this.messageLog.push({
+			message,
+			receivedAt: Date.now(),
+			direction,
+		});
+		if (this.messageLog.length > logItemLimit) {
+			this.messageLog.shift();
+		}
 	}
 
 	requestSync() {
