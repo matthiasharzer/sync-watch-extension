@@ -1,5 +1,5 @@
-import type { PlayerAction } from '../../types';
-import type { VideoPlayerSyncStrategy } from './strategy';
+import type { PlayerAction } from '../../types.ts';
+import type { VideoPlayerSyncStrategy } from './strategy.ts';
 
 const ignore = () => {};
 

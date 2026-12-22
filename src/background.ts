@@ -1,6 +1,6 @@
-import { log } from './log';
-import { Port } from './ports';
-import type { AnyMessage } from './types';
+import { log } from './log.ts';
+import { Port } from './ports.ts';
+import type { AnyMessage } from './types.ts';
 
 interface BitmovinPlayerContainer extends HTMLElement {
 	player: {

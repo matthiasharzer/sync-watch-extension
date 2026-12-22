@@ -1,4 +1,5 @@
 ---
+
 name: Bug
 about: Report erroneous behavior that needs to be fixed.
 ---

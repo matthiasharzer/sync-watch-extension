@@ -1,7 +1,7 @@
-import { log } from '../../log';
-import { Port } from '../../ports';
-import type { PlayerAction } from '../../types';
-import type { VideoPlayerSyncStrategy } from './strategy';
+import { log } from '../../log.ts';
+import { Port } from '../../ports.ts';
+import type { PlayerAction } from '../../types.ts';
+import type { VideoPlayerSyncStrategy } from './strategy.ts';
 
 const ignore = () => {};
 
@@ -26,8 +26,9 @@ class BitmovinVideoPlayerSyncStrategy implements VideoPlayerSyncStrategy {
 	}
 
 	async handleSeek(video: HTMLVideoElement, progress: number): Promise<void> {
-		const port = this.backgroundPort;
 		return new Promise(resolvePromise => {
+			const port = this.backgroundPort;
+
 			port.postMessage({
 				action: Port.BackgroundToContent.Messages.SeekBitmovin,
 				progress,
