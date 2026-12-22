@@ -7,10 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": [
-			"**",
-			"!public/dist"
-		]
+		"includes": ["**", "!public/dist"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -36,10 +33,7 @@
 				"noConsole": {
 					"level": "warn",
 					"options": {
-						"allow": [
-							"warn",
-							"error"
-						]
+						"allow": ["warn", "error"]
 					}
 				}
 			}
@@ -56,18 +50,9 @@
 	},
 	"overrides": [
 		{
-			"includes": [
-				"**/*.test.{js,ts}",
-				"**/*.spec.{js,ts}"
-			],
+			"includes": ["**/*.test.{js,ts}", "**/*.spec.{js,ts}"],
 			"javascript": {
-				"globals": [
-					"setup",
-					"suite",
-					"suiteSetup",
-					"teardown",
-					"test"
-				]
+				"globals": ["setup", "suite", "suiteSetup", "teardown", "test"]
 			}
 		}
 	],
