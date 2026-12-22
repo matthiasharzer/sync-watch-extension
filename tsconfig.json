@@ -9,6 +9,8 @@
 		"sourceMap": true,
 		"strict": true,
 		"alwaysStrict": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
 		"strictNullChecks": true,
 		"moduleResolution": "Bundler",
 		"moduleDetection": "force",

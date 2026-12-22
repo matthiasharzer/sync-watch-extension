@@ -131,7 +131,7 @@ class RoomFeed implements ReadOnlyFeed<SyncMessage | null> {
 			...message,
 			id: messageId,
 			timestamp: Date.now(),
-		} satisfies SyncMessage;
+		} as SyncMessage;
 		this.logMessage(fullMessage, 'outgoing');
 		this.ws.send(JSON.stringify(fullMessage));
 	}
